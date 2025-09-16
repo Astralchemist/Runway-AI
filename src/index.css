@@ -1,0 +1,108 @@
+/* Import custom animations */
+@import './styles/animations.css';
+
+/* Performance optimizations */
+@layer base {
+  /* Enable hardware acceleration for smooth animations */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Optimize font loading */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  }
+  
+  /* Critical CSS for immediate rendering */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #000000;
+    color: #ffffff;
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accessibility Enhancements */
+@layer base {
+  /* Improved focus states for accessibility */
+  *:focus {
+    @apply outline-none ring-2 ring-blue-600 ring-offset-2 ring-offset-black;
+  }
+  
+  /* Skip to content link for screen readers */
+  .skip-to-content {
+    @apply absolute -top-40 left-6 bg-blue-700 text-white px-4 py-2 rounded-lg z-50 transition-all duration-200;
+  }
+  
+  .skip-to-content:focus {
+    @apply top-6;
+  }
+  
+  /* Ensure proper heading hierarchy */
+  h1 {
+    @apply text-5xl md:text-6xl font-semibold leading-tight;
+  }
+  
+  h2 {
+    @apply text-3xl font-semibold leading-tight;
+  }
+  
+  h3 {
+    @apply text-xl font-semibold leading-tight;
+  }
+  
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .text-slate-400 {
+      @apply text-slate-300;
+    }
+    .text-slate-500 {
+      @apply text-slate-400;
+    }
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Component-specific accessibility improvements */
+@layer components {
+  /* Button focus states */
+  .btn-primary:focus {
+    @apply ring-2 ring-blue-300 ring-offset-2 ring-offset-black;
+  }
+  
+  .btn-secondary:focus {
+    @apply ring-2 ring-blue-600 ring-offset-2 ring-offset-white;
+  }
+  
+  /* Form input focus states */
+  .input-field:focus {
+    @apply ring-2 ring-blue-600 ring-offset-0 border-blue-600;
+  }
+  
+  /* Card hover states with accessibility */
+  .card-interactive {
+    @apply focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 focus-within:ring-offset-black;
+  }
+}

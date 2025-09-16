@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Enhanced Meta Tags for SaaS -->
+    <meta name="description" content="Runway AI - Advanced Financial Analytics Platform. Transform your financial data with AI-powered insights, real-time analytics, and intelligent reporting." />
+    <meta name="keywords" content="financial analytics, AI, machine learning, business intelligence, data visualization, financial reporting" />
+    <meta name="author" content="Runway AI" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Runway AI - Financial Analytics Platform" />
+    <meta property="og:description" content="Transform your financial data with AI-powered insights, real-time analytics, and intelligent reporting." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:url" content="https://runway-ai.com" />
+    <meta property="og:site_name" content="Runway AI" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Runway AI - Financial Analytics Platform" />
+    <meta name="twitter:description" content="Transform your financial data with AI-powered insights, real-time analytics, and intelligent reporting." />
+    <meta name="twitter:image" content="/twitter-image.jpg" />
+    
+    <!-- Theme Color for Mobile -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="msapplication-TileColor" content="#3b82f6" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Enhanced Font Loading with Inter Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet" />
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/src/styles/design-system.css" as="style" />
+    
+    <!-- DNS Prefetch for External Resources -->
+    <link rel="dns-prefetch" href="//api.runway-ai.com" />
+    
+    <!-- Structured Data for SaaS -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Runway AI",
+      "description": "Advanced Financial Analytics Platform powered by AI",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Runway AI",
+        "url": "https://runway-ai.com"
+      }
+    }
+    </script>
+    
+    <title>Runway AI - Financial Analytics Platform | AI-Powered Business Intelligence</title>
+    
+    <!-- Critical CSS Inline (placeholder for above-the-fold styles) -->
+    <style>
+      /* Critical loading styles */
+      #root {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f6f6f6 0%, #ffffff 50%, #f6f6f6 100%);
+      }
+      
+      .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f6f6f6 0%, #ffffff 50%, #f6f6f6 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+      }
+      
+      .loading-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #e7e7e7;
+        border-top: 3px solid #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      .loading-text {
+        margin-top: 16px;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 14px;
+        color: #6d6d6d;
+        font-weight: 500;
+      }
+      
+      /* Prevent flash of unstyled content */
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f6f6f6;
+        color: #383838;
+        line-height: 1.5;
+      }
+      
+      /* Hide content until React loads */
+      #root:empty {
+        background: linear-gradient(135deg, #f6f6f6 0%, #ffffff 50%, #f6f6f6 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Enhanced Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div style="text-align: center;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Runway AI...</div>
+      </div>
+    </div>
+    
+    <!-- Main App Container -->
+    <div id="root"></div>
+    
+    <!-- Remove loading screen when React loads -->
+    <script>
+      // Hide loading screen once React renders
+      document.addEventListener('DOMContentLoaded', function() {
+        const loadingScreen = document.getElementById('loading-screen');
+        
+        // Check if React has rendered content
+        const checkIfLoaded = () => {
+          const root = document.getElementById('root');
+          if (root && root.children.length > 0) {
+            setTimeout(() => {
+              loadingScreen.classList.add('hidden');
+              setTimeout(() => {
+                loadingScreen.remove();
+              }, 500);
+            }, 100);
+          } else {
+            setTimeout(checkIfLoaded, 50);
+          }
+        };
+        
+        checkIfLoaded();
+      });
+      
+      // Performance monitoring
+      window.addEventListener('load', function() {
+        if ('performance' in window) {
+          setTimeout(() => {
+            const perfData = performance.getEntriesByType('navigation')[0];
+            console.log('Page Load Time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+          }, 0);
+        }
+      });
+    </script>
+    
+    <!-- Main Application Script -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Service Worker Registration (optional) -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+              console.log('SW registered: ', registration);
+            })
+            .catch(function(registrationError) {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

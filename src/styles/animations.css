@@ -1,0 +1,458 @@
+/* ===================================
+   Animation System for RunwayAI
+   ===================================
+   
+   Consistent animation timing and effects for:
+   - Loading states
+   - Success/Error feedback
+   - UI transitions
+   - Progressive disclosure
+*/
+
+/* === TIMING VARIABLES === */
+:root {
+  /* Animation Durations */
+  --anim-duration-fast: 0.15s;
+  --anim-duration-normal: 0.3s;
+  --anim-duration-slow: 0.5s;
+  --anim-duration-extra-slow: 0.75s;
+
+  /* Easing Functions */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Shimmer Animation */
+  --shimmer-duration: 2s;
+}
+
+/* === CORE ANIMATIONS === */
+
+/* Fade In */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade In Up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale In */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide Down */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide Up */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Pulse */
+@keyframes pulse-custom {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Bounce In */
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shake */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-10px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(10px);
+  }
+}
+
+/* Progress Bar Fill */
+@keyframes progress-fill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--progress-width, 100%);
+  }
+}
+
+/* === UTILITY CLASSES === */
+
+/* Fade Animations */
+.animate-fade-in {
+  animation: fade-in var(--anim-duration-normal) var(--ease-out) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up var(--anim-duration-normal) var(--ease-out) forwards;
+}
+
+.animate-fade-in-fast {
+  animation: fade-in var(--anim-duration-fast) var(--ease-out) forwards;
+}
+
+.animate-fade-in-slow {
+  animation: fade-in var(--anim-duration-slow) var(--ease-out) forwards;
+}
+
+/* Scale Animations */
+.animate-scale-in {
+  animation: scale-in var(--anim-duration-normal) var(--ease-bounce) forwards;
+}
+
+.animate-scale-in-fast {
+  animation: scale-in var(--anim-duration-fast) var(--ease-out) forwards;
+}
+
+/* Slide Animations */
+.animate-slide-down {
+  animation: slide-down var(--anim-duration-normal) var(--ease-out) forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up var(--anim-duration-normal) var(--ease-out) forwards;
+}
+
+/* Bounce Animation */
+.animate-bounce-in {
+  animation: bounce-in var(--anim-duration-slow) var(--ease-bounce) forwards;
+}
+
+/* Shake Animation */
+.animate-shake {
+  animation: shake 0.5s var(--ease-in-out);
+}
+
+/* Pulse Animation */
+.animate-pulse-custom {
+  animation: pulse-custom 2s var(--ease-in-out) infinite;
+}
+
+/* === SHIMMER EFFECT === */
+.skeleton-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer var(--shimmer-duration) ease-in-out infinite;
+}
+
+/* === LOADING STATES === */
+
+/* Spinner rotation with consistent timing */
+.animate-spin-consistent {
+  animation: spin 1s linear infinite;
+}
+
+/* Loading dots sequence */
+.loading-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.loading-dots > div {
+  width: 0.375rem;
+  height: 0.375rem;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: loading-dot 1.4s ease-in-out infinite both;
+}
+
+.loading-dots > div:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots > div:nth-child(2) { animation-delay: -0.16s; }
+.loading-dots > div:nth-child(3) { animation-delay: 0s; }
+
+@keyframes loading-dot {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Progress bar animation */
+.animate-progress {
+  animation: progress-fill var(--anim-duration-slow) var(--ease-out) forwards;
+}
+
+/* === SUCCESS STATES === */
+
+/* Success checkmark animation */
+@keyframes success-check {
+  0% {
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 100 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-success-check {
+  stroke-dasharray: 100;
+  animation: success-check var(--anim-duration-slow) var(--ease-out) forwards;
+}
+
+/* Success pulse effect */
+@keyframes success-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-success-pulse {
+  animation: success-pulse var(--anim-duration-normal) var(--ease-out);
+}
+
+/* === ERROR STATES === */
+
+/* Error shake with reduced motion support */
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+  20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+.animate-error-shake {
+  animation: error-shake 0.5s var(--ease-in-out);
+}
+
+/* === HOVER STATES === */
+.hover-lift {
+  transition: transform var(--anim-duration-fast) var(--ease-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-scale {
+  transition: transform var(--anim-duration-fast) var(--ease-out);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* === FOCUS STATES === */
+.focus-ring {
+  transition: box-shadow var(--anim-duration-fast) var(--ease-out);
+}
+
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* === MOBILE TOUCH STATES === */
+.touch-feedback {
+  transition: 
+    transform var(--anim-duration-fast) var(--ease-out),
+    background-color var(--anim-duration-fast) var(--ease-out);
+}
+
+.touch-feedback:active {
+  transform: scale(0.98);
+}
+
+/* === STAGGER ANIMATIONS === */
+.stagger-fade-in > * {
+  animation: fade-in-up var(--anim-duration-normal) var(--ease-out) forwards;
+  opacity: 0;
+}
+
+.stagger-fade-in > *:nth-child(1) { animation-delay: 0s; }
+.stagger-fade-in > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-fade-in > *:nth-child(3) { animation-delay: 0.2s; }
+.stagger-fade-in > *:nth-child(4) { animation-delay: 0.3s; }
+.stagger-fade-in > *:nth-child(5) { animation-delay: 0.4s; }
+.stagger-fade-in > *:nth-child(n+6) { animation-delay: 0.5s; }
+
+/* === ACCESSIBILITY === */
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .skeleton-shimmer::before {
+    animation: none;
+  }
+}
+
+/* === UTILITIES === */
+/* Animation delay utilities */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Fill mode utilities */
+.fill-forwards { animation-fill-mode: forwards; }
+.fill-both { animation-fill-mode: both; }
+
+/* Timing utilities */
+.duration-fast { animation-duration: var(--anim-duration-fast); }
+.duration-normal { animation-duration: var(--anim-duration-normal); }
+.duration-slow { animation-duration: var(--anim-duration-slow); }
+
+/* Easing utilities */
+.ease-bounce { animation-timing-function: var(--ease-bounce); }
+.ease-smooth { animation-timing-function: var(--ease-smooth); }
+
+/* === COMPONENT-SPECIFIC ANIMATIONS === */
+
+/* Modal entrance */
+.modal-backdrop {
+  animation: fade-in var(--anim-duration-normal) var(--ease-out);
+}
+
+.modal-content {
+  animation: slide-up var(--anim-duration-normal) var(--ease-out);
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  animation: slide-down var(--anim-duration-fast) var(--ease-out);
+  transform-origin: top;
+}
+
+/* Notification toast */
+.toast-enter {
+  animation: slide-down var(--anim-duration-normal) var(--ease-bounce);
+}
+
+.toast-exit {
+  animation: fade-in var(--anim-duration-normal) var(--ease-in) reverse;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: 
+    transform var(--anim-duration-fast) var(--ease-out),
+    box-shadow var(--anim-duration-fast) var(--ease-out);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Button loading state */
+.button-loading {
+  position: relative;
+  color: transparent !important;
+}
+
+.button-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
